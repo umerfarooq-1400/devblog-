@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Pages Full Tutorial — Free Website in 10 Minutes — DevEarn</title>
+<meta name="description" content="Complete GitHub Pages tutorial for Pakistani developers. Step by step from zero to live website in 10 minutes. Free forever.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --black: #0a0a0a; --white: #f5f4f0; --accent: #00c896; --accent-dim: #00c89620; --gray: #999; --gray-light: #1a1a1a; --border: #222; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.8; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--accent); }
+  .nav-back { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gray); font-weight: 500; transition: color 0.2s; }
+  .nav-back:hover { color: var(--white); }
+  .post-hero { max-width: 720px; margin: 0 auto; padding: 56px 24px 48px; border-bottom: 1px solid var(--border); }
+  .post-tag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); background: var(--accent-dim); border-radius: 4px; padding: 4px 10px; margin-bottom: 20px; }
+  .post-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(28px, 5vw, 46px); font-weight: 800; line-height: 1.15; letter-spacing: -1.5px; margin-bottom: 20px; }
+  .post-hero h1 em { font-style: normal; color: var(--accent); }
+  .post-meta { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--gray); flex-wrap: wrap; }
+  .post-meta-dot { opacity: 0.4; }
+  .post-content { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  .post-content p { color: #ccc; margin-bottom: 24px; font-size: 16px; line-height: 1.85; }
+  .post-content h2 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; margin: 48px 0 16px; color: var(--white); }
+
+  /* BIG STEPS */
+  .big-steps { display: flex; flex-direction: column; gap: 16px; margin: 32px 0; }
+  .big-step {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .big-step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--gray-light);
+    border-bottom: 1px solid var(--border);
+  }
+  .big-step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .big-step-header h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; }
+  .big-step-header span { font-size: 12px; color: var(--gray); margin-left: auto; white-space: nowrap; }
+  .big-step-body { padding: 24px; background: var(--black); }
+  .big-step-body p { font-size: 14px; color: #ccc; margin-bottom: 12px; line-height: 1.7; }
+  .big-step-body p:last-child { margin-bottom: 0; }
+  .big-step-body strong { color: var(--white); }
+
+  /* URL BOX */
+  .url-box {
+    background: var(--gray-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    margin: 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .url-box::before { content: '🌐'; font-size: 16px; }
+
+  /* CODE */
+  .code-block { background: var(--gray-light); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; font-family: 'Courier New', monospace; font-size: 13px; color: var(--accent); margin: 16px 0 24px; overflow-x: auto; white-space: pre-wrap; line-height: 1.7; }
+
+  /* FAQ */
+  .faq { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 24px 0; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q { padding: 18px 24px; font-size: 15px; font-weight: 600; color: var(--white); background: var(--gray-light); display: flex; align-items: center; gap: 12px; }
+  .faq-q::before { content: 'Q'; font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 800; color: var(--accent); background: var(--accent-dim); border-radius: 4px; padding: 2px 7px; flex-shrink: 0; }
+  .faq-a { padding: 16px 24px; font-size: 14px; color: #ccc; background: var(--black); line-height: 1.7; }
+  .faq-a strong { color: var(--accent); }
+
+  /* TIPS GRID */
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; }
+  .tip-card { background: var(--gray-light); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .tip-icon { font-size: 20px; margin-bottom: 10px; }
+  .tip-card h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .tip-card p { font-size: 13px; color: var(--gray); margin: 0; line-height: 1.6; }
+
+  .callout { background: var(--gray-light); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 20px 24px; margin: 32px 0; }
+  .callout-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .callout p { font-size: 14px; color: #ccc; margin: 0; line-height: 1.7; }
+
+  /* FINAL CTA */
+  .final-cta { background: linear-gradient(135deg, #0a1a14 0%, #051008 100%); border: 1px solid var(--accent); border-radius: 12px; padding: 40px; text-align: center; margin: 48px 0; }
+  .final-cta h3 { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; }
+  .final-cta p { font-size: 14px; color: var(--gray); margin-bottom: 24px; }
+  .final-cta a { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #000; font-weight: 700; font-size: 13px; padding: 12px 24px; border-radius: 6px; transition: opacity 0.2s; }
+  .final-cta a:hover { opacity: 0.85; }
+
+  .next-posts { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--border); }
+  .next-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+  .next-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .next-card { background: var(--black); padding: 24px; transition: background 0.2s; }
+  .next-card:hover { background: var(--gray-light); }
+  .next-card-tag { font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .next-card h4 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
+  .next-card-arrow { font-size: 14px; color: var(--gray); transition: color 0.2s, transform 0.2s; display: inline-block; }
+  .next-card:hover .next-card-arrow { color: var(--accent); transform: translateX(4px); }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 24px; display: flex; align-items: center; justify-content: space-between; max-width: 720px; margin: 0 auto; }
+  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 15px; }
+  .footer-logo span { color: var(--accent); }
+  footer p { font-size: 12px; color: var(--gray); }
+
+  @media (max-width: 600px) {
+    .tips-grid { grid-template-columns: 1fr; }
+    .next-grid { grid-template-columns: 1fr; }
+    .big-step-header span { display: none; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dev<span>Earn</span></div>
+  <a href="index.html" class="nav-back">← Back to blog</a>
+</nav>
+
+<div class="post-hero">
+  <span class="post-tag">Tutorial</span>
+  <h1>GitHub Pages Full Tutorial — <em>Free Website</em> in 10 Minutes</h1>
+  <div class="post-meta">
+    <span>July 2025</span>
+    <span class="post-meta-dot">·</span>
+    <span>9 min read</span>
+    <span class="post-meta-dot">·</span>
+    <span>Complete Guide</span>
+  </div>
+</div>
+
+<div class="post-content">
+
+  <p>GitHub Pages is the best kept secret for Pakistani web developers. Host unlimited HTML websites, completely free, forever — no credit card, no monthly bill, no server management. This is the complete guide from zero to live website in 10 minutes.</p>
+
+  <div class="callout">
+    <div class="callout-label">What You Will Have After This</div>
+    <p>A live website accessible from anywhere in the world at a free URL — yourusername.github.io/sitename. You can host as many sites as you want. This is what professional developers use for portfolios, client previews, and side projects.</p>
+  </div>
+
+  <h2>Complete Step by Step</h2>
+
+  <div class="big-steps">
+
+    <div class="big-step">
+      <div class="big-step-header">
+        <div class="big-step-num">1</div>
+        <h3>Create a GitHub Account</h3>
+        <span>⏱ 2 minutes</span>
+      </div>
+      <div class="big-step-body">
+        <p>Go to <strong>github.com</strong> and click Sign Up. Enter your email, create a password, and choose a username.</p>
+        <p><strong>Username matters.</strong> It becomes part of your website URL so choose something professional. Example: <strong>umerfarooq-1400</strong> — your sites will be at umerfarooq-1400.github.io</p>
+        <p>Verify your email and complete the setup. You now have a free GitHub account that gives you unlimited public repositories and free website hosting.</p>
+      </div>
+    </div>
+
+    <div class="big-step">
+      <div class="big-step-header">
+        <div class="big-step-num">2</div>
+        <h3>Create a New Repository</h3>
+        <span>⏱ 1 minute</span>
+      </div>
+      <div class="big-step-body">
+        <p>A repository (repo) is like a folder on GitHub where your website files live. Click the <strong>+</strong> button in the top right → <strong>New repository</strong>.</p>
+        <p>Give it a name — this becomes your site URL. Example: if you name it <strong>myrestaurant</strong>, the site will be at:</p>
+        <div class="url-box">yourusername.github.io/myrestaurant</div>
+        <p>Set it to <strong>Public</strong> (required for free GitHub Pages). Click <strong>Create repository</strong>.</p>
+      </div>
+    </div>
+
+    <div class="big-step">
+      <div class="big-step-header">
+        <div class="big-step-num">3</div>
+        <h3>Upload Your HTML File</h3>
+        <span>⏱ 1 minute</span>
+      </div>
+      <div class="big-step-body">
+        <p>In your new repo click <strong>Add file → Upload files</strong>. Drag and drop your HTML file into the box.</p>
+        <p><strong>Critical rule:</strong> Your main file MUST be named exactly <strong>index.html</strong> — lowercase, no spaces. GitHub Pages only loads this file automatically. Any other name gives a 404 error.</p>
+        <p>After uploading scroll down and click <strong>Commit changes</strong>. Your file is now saved in GitHub.</p>
+      </div>
+    </div>
+
+    <div class="big-step">
+      <div class="big-step-header">
+        <div class="big-step-num">4</div>
+        <h3>Enable GitHub Pages</h3>
+        <span>⏱ 1 minute</span>
+      </div>
+      <div class="big-step-body">
+        <p>Go to your repo → click <strong>Settings</strong> (top menu) → click <strong>Pages</strong> in the left sidebar.</p>
+        <p>Under <strong>Branch</strong> select <strong>main</strong> from the dropdown, then select <strong>/ (root)</strong>, then click <strong>Save</strong>.</p>
+        <p>GitHub will now start building your site. You will see a message saying "Your site is live at..." with your URL.</p>
+      </div>
+    </div>
+
+    <div class="big-step">
+      <div class="big-step-header">
+        <div class="big-step-num">5</div>
+        <h3>Wait 2 Minutes and Open Your Site</h3>
+        <span>⏱ 2 minutes</span>
+      </div>
+      <div class="big-step-body">
+        <p>GitHub takes 1–3 minutes to deploy. Go to the <strong>Actions</strong> tab in your repo — wait for the yellow circle to turn into a <strong>green tick</strong>.</p>
+        <p>Then open your URL:</p>
+        <div class="url-box">https://yourusername.github.io/reponame</div>
+        <p>Your website is now live and accessible from anywhere in the world. Share this link with anyone.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>How to Update Your Site</h2>
+
+  <p>Whenever you make changes to your HTML file and want to update the live site:</p>
+
+  <div class="code-block">1. Go to github.com/yourusername/reponame
+2. Click on index.html
+3. Click the pencil icon (Edit)
+4. Make your changes
+5. Click Commit changes
+6. Wait 1–2 minutes → site updates automatically</div>
+
+  <h2>How to Host Multiple Sites</h2>
+
+  <p>You can host unlimited websites — one per repository. Each gets its own URL:</p>
+
+  <div class="code-block">Repo: restaurant-karachi  →  yourusername.github.io/restaurant-karachi
+Repo: clinic-website    →  yourusername.github.io/clinic-website
+Repo: boutique-store    →  yourusername.github.io/boutique-store</div>
+
+  <p>This is how you send client preview links. Build their site, put it on GitHub Pages, share the link. They see their actual business online before paying.</p>
+
+  <h2>Pro Tips</h2>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">⚡</div>
+      <h4>Hard Refresh After Update</h4>
+      <p>Press Ctrl + Shift + R to clear cache and see latest changes immediately.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📁</div>
+      <h4>Multiple Pages</h4>
+      <p>Add more HTML files in the same repo. Example: about.html becomes yourusername.github.io/repo/about.html</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌐</div>
+      <h4>Custom Domain</h4>
+      <p>Buy a .pk domain for 500–800 PKR/year and connect it to GitHub Pages in Settings → Pages → Custom domain.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🖼️</div>
+      <h4>Images and Files</h4>
+      <p>Upload images to the same repo. Reference them as just the filename — no full URL needed.</p>
+    </div>
+  </div>
+
+  <h2>Common Questions</h2>
+
+  <div class="faq">
+    <div class="faq-item">
+      <div class="faq-q">Why am I getting a 404 error?</div>
+      <div class="faq-a">Your file is not named <strong>index.html</strong>. Rename it exactly — lowercase, no spaces, .html extension. That fixes 90% of 404 errors.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How long does deployment take?</div>
+      <div class="faq-a">Usually 1–3 minutes for the first deploy. Updates after that take about 1 minute. Check the Actions tab — green tick means it's live.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is it really free forever?</div>
+      <div class="faq-a"><strong>Yes.</strong> GitHub Pages is free for public repositories forever. No trial period, no credit card, no hidden fees. Microsoft owns GitHub and this is their free tier — it's not going away.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I use it for client websites?</div>
+      <div class="faq-a">Yes. Many freelancers use GitHub Pages for client previews and even final delivery. For a permanent client site, connect a custom domain so the URL looks professional.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I host React or JavaScript apps?</div>
+      <div class="faq-a">Yes — any static HTML, CSS, and JavaScript works. For React you need to build first and upload the build folder. Plain HTML/CSS/JS works directly with no build step.</div>
+    </div>
+  </div>
+
+  <div class="final-cta">
+    <h3>You Now Know GitHub Pages</h3>
+    <p>Free hosting, unlimited sites, professional URLs. This is your foundation for every website you build from here on. Start with your own portfolio — put your projects online today.</p>
+    <a href="post-2.html">Get Your First Client →</a>
+  </div>
+
+  <div class="next-posts">
+    <div class="next-label">Read Next</div>
+    <div class="next-grid">
+      <a href="post-2.html" class="next-card">
+        <div class="next-card-tag">Clients</div>
+        <h4>How to Get Your First Freelance Web Dev Client in Pakistan</h4>
+        <span class="next-card-arrow">→</span>
+      </a>
+      <a href="post-8.html" class="next-card">
+        <div class="next-card-tag">Earn Online</div>
+        <h4>How Much Can a Pakistani Freelancer Earn from Web Dev in 2025</h4>
+        <span class="next-card-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo">Dev<span>Earn</span></div>
+  <p>© 2025 · DevEarn</p>
+</footer>
+
+</body>
+</html>
